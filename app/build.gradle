@@ -10,8 +10,8 @@ android {
         applicationId 'ao.simuladorac.app'
         minSdk 24
         targetSdk 36
-        versionCode Integer.parseInt(System.getenv('VERSION_CODE') ?: '218')
-        versionName System.getenv('VERSION_NAME') ?: '2.17.6'
+        versionCode Integer.parseInt(System.getenv('VERSION_CODE') ?: '219')
+        versionName System.getenv('VERSION_NAME') ?: '2.17.7'
     }
 
     buildTypes {
