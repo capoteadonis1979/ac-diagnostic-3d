@@ -33,8 +33,8 @@ jobs:
 
       - name: Compilar
         env:
-          VERSION_CODE: '214'
-          VERSION_NAME: '2.17.2'
+          VERSION_CODE: '215'
+          VERSION_NAME: '2.17.3'
         run: gradle :app:assembleRelease --stacktrace 2>&1 | tee build.log
 
       - name: Guardar el resultado en la rama apk-out
