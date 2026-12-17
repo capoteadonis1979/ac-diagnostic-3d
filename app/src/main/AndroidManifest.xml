@@ -29,6 +29,11 @@
             </intent-filter>
         </activity>
 
+        <!-- pide a Google Play que baje el lector de texto (OCR) al instalar o en el primer uso -->
+        <meta-data
+            android:name="com.google.mlkit.vision.DEPENDENCIES"
+            android:value="ocr" />
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="ao.simuladorac.app.fotos"

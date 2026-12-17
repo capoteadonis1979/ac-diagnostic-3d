@@ -112,7 +112,7 @@ public class PlateOcr {
                     rec.close();
                 })
                 .addOnFailureListener(e -> {
-                    send(false, "No pude leer el texto de la foto.");
+                    send(false, "No pude leer el texto de la foto. La primera vez el lector de Google se descarga solo: conecta internet un momento y vuelve a probar.");
                     rec.close();
                 });
         } catch (Exception e) {
