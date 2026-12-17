@@ -1,0 +1,41 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'ao.simuladorac.app'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'ao.simuladorac.app'
+        minSdk 24
+        targetSdk 36
+        versionCode Integer.parseInt(System.getenv('VERSION_CODE') ?: '213')
+        versionName System.getenv('VERSION_NAME') ?: '2.17.1'
+        ndk { abiFilters 'arm64-v8a', 'armeabi-v7a' }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    androidResources {
+        // los .x cifrados y las fuentes se guardan tal cual
+        noCompress += ['x', 'woff2']
+    }
+
+    lint { checkReleaseBuilds false; abortOnError false }
+}
+
+dependencies {
+    // lector de texto de Google, modelo latino incluido en el APK: funciona sin internet ni Google Play
+    implementation 'com.google.mlkit:text-recognition:16.0.1'
+    implementation 'androidx.core:core:1.13.1'
+}
